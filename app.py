@@ -925,7 +925,6 @@ def main():
             criterios_ativos_texto_exibicao = payload_exibicao.get("criterios_ativos_texto", criterios_ativos_texto)
             observacao_resultado_exibicao = payload_exibicao.get("observacao_resultado", observacao_resultado)
             cabecalho_padronizado_exibicao = dict(payload_exibicao.get("cabecalho_padronizado", {}) or {})
-            texto_copiar_exibicao = snapshot_ativo.get("texto_compartilhar", texto_copiar)
         else:
             times_exibicao = times
             odds_exibicao = odds
@@ -937,7 +936,6 @@ def main():
             criterios_ativos_texto_exibicao = criterios_ativos_texto
             observacao_resultado_exibicao = observacao_resultado
             cabecalho_padronizado_exibicao = cabecalho_padronizado
-            texto_copiar_exibicao = texto_copiar
 
         if snapshot_ativo is not None:
             st.info("Visualizando sorteio anterior desta sessão.")
@@ -945,6 +943,11 @@ def main():
                 st.session_state[K.RESULTADO_HISTORICO_ATIVO_ID] = None
                 st.rerun()
 
+        # Regerar a partir dos jogadores exibidos evita reutilizar textos antigos
+        # de snapshots que ainda colocavam o goleiro na primeira linha.
+        texto_copiar_exibicao = construir_texto_compartilhamento_resultado(
+            times=times_exibicao
+        )
         render_acoes_resultado(texto_copiar=texto_copiar_exibicao)
         st.caption(cabecalho_padronizado_exibicao['cabecalho_curto'])
 
