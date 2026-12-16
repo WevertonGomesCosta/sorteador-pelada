@@ -948,12 +948,6 @@ def main():
         render_acoes_resultado(texto_copiar=texto_copiar_exibicao)
         st.caption(cabecalho_padronizado_exibicao['cabecalho_curto'])
 
-        for i, time in enumerate(times_exibicao):
-            if not time:
-                continue
-            ordem = {'G': 0, 'D': 1, 'M': 2, 'A': 3}
-            time.sort(key=lambda x: (ordem.get(x[2], 99), x[0]))
-
         render_team_cards(times_exibicao, odds_exibicao)
 
         selected_snapshot_id = render_historico_resultados_sessao(
