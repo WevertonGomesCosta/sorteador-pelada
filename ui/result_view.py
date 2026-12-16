@@ -213,7 +213,7 @@ def formatar_nome_jogador_compartilhamento(jogador) -> str:
 
 def ordenar_jogadores_para_compartilhamento(time):
     jogadores_indexados = list(enumerate(time or []))
-    jogadores_indexados.sort(key=lambda item: (0 if jogador_eh_goleiro(item[1]) else 1, item[0]))
+    jogadores_indexados.sort(key=lambda item: (1 if jogador_eh_goleiro(item[1]) else 0, item[0]))
     return [jogador for _, jogador in jogadores_indexados]
 
 
@@ -396,7 +396,7 @@ def render_acoes_resultado(texto_copiar: str):
 
 
 def ordenar_jogadores_do_time(time):
-    ordem = {'G': 0, 'D': 1, 'M': 2, 'A': 3}
+    ordem = {'D': 0, 'M': 1, 'A': 2, 'G': 3}
     time.sort(key=lambda x: (ordem.get(x[2], 99), x[0]))
     return time
 
